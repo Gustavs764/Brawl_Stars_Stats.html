@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gustavs Brawl Stars Stats v3.7</title>
+<title>Gustavs Brawl Stars Stats v3.8</title>
 <style>
 :root{
 --bg:#0b1020;--panel:#141d32;--text:#f4f7ff;
@@ -71,7 +71,60 @@ input,select{width:100%;padding:11px;background:#0d1425;color:white;border:1px s
 .checker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .result-box{padding:20px;text-align:center;background:#0d1425;border:1px solid var(--border);border-radius:14px;margin-top:18px}
 footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;padding:22px;font-size:12px}
-@media(max-width:500px){.logo{font-size:24px}main{padding:16px 10px 35px}.card{padding:14px}.value{font-size:23px}}
+
+/* PLAYER PASSPORT */
+.passport{
+max-width:850px;margin:20px auto;padding:25px;
+border-radius:24px;
+background:linear-gradient(145deg,#172b4a,#0b1428);
+border:2px solid #d5b45b;
+box-shadow:0 15px 45px #0008;
+}
+.passport-top{
+display:flex;align-items:center;justify-content:space-between;
+gap:20px;flex-wrap:wrap;border-bottom:1px solid #52617b;
+padding-bottom:20px;
+}
+.passport-logo{
+width:145px;height:145px;flex-shrink:0;
+}
+.passport-title h2{font-size:28px;color:#ffca28;margin:0 0 8px}
+.passport-title p{color:#aab8d2;margin:5px 0}
+.passport-tag{
+display:inline-block;background:#253c5e;color:#73d8ff;
+padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold;
+}
+.passport-stats{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+gap:12px;margin-top:20px;
+}
+.passport-stat{
+background:#0d192e;border:1px solid #344969;
+padding:14px;border-radius:13px;
+}
+.passport-stat span{display:block;color:#9eacc8;font-size:12px}
+.passport-stat strong{
+display:block;font-size:21px;color:#fff;margin-top:7px;
+overflow-wrap:anywhere;
+}
+.passport-section-title{
+color:#ffca28;margin:25px 0 10px;font-size:16px;
+}
+.passport-footer{
+display:flex;justify-content:space-between;gap:10px;
+flex-wrap:wrap;margin-top:22px;padding-top:15px;
+border-top:1px solid #52617b;color:#9eacc8;font-size:12px;
+}
+.passport-ribbon{
+margin-top:15px;padding:10px;text-align:center;
+background:linear-gradient(90deg,#8c6b24,#f6d77a,#8c6b24);
+color:#172033;font-weight:900;border-radius:8px;
+}
+@media(max-width:500px){
+.logo{font-size:24px}main{padding:16px 10px 35px}.card{padding:14px}.value{font-size:23px}
+.passport{padding:16px}.passport-logo{width:110px;height:110px}
+.passport-title h2{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -79,11 +132,12 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 <header>
 <div class="logo">⭐ GUSTAVS BRAWL STARS</div>
 <p>Account Statistics • Scores • Progress</p>
-<span class="version">VERSION 3.7v</span>
+<span class="version">VERSION 3.8v</span>
 </header>
 
 <nav id="navigation">
 <button class="active" onclick="showSection('home',this)">🏠 Home</button>
+<button onclick="showSection('passport',this)">🪪 Player Passport</button>
 <button onclick="showSection('stats',this)">📊 Account Stats</button>
 <button onclick="showSection('scores',this)">🏆 Scores</button>
 <button onclick="showSection('checker',this)">🔎 Account Checker</button>
@@ -98,7 +152,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 <div class="hero">
 <h2>Welcome to Gustavs' account!</h2>
 <p>Personīgā Brawl Stars konta statistika un novērtējums.</p>
-<p class="muted">Manuāli atjaunināta statistika • 01.12.2026.</p>
+<p class="muted">Manuāli atjaunināta statistika • 08.12.2026.</p>
 <span class="badge">King Gustavs • President</span>
 </div>
 
@@ -111,12 +165,12 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 </div>
 
 <div class="grid">
-<div class="card"><div class="label">🏆 Total Trophies</div><div class="value">103,940</div></div>
-<div class="card"><div class="label">✨ Prestige Trophies</div><div class="value">19,802</div></div>
-<div class="card"><div class="label">💰 Account Value</div><div class="value">296,607</div></div>
-<div class="card"><div class="label">⚔️ Total Wins</div><div class="value">8,270</div></div>
-<div class="card"><div class="label">🎭 Skins Unlocked</div><div class="value">533</div></div>
-<div class="card"><div class="label">⏱️ Hours Spent</div><div class="value">819</div></div>
+<div class="card"><div class="label">🏆 Total Trophies</div><div class="value">104,861</div></div>
+<div class="card"><div class="label">✨ Prestige Trophies</div><div class="value">20,443</div></div>
+<div class="card"><div class="label">💰 Account Value/Gems</div><div class="value">300,995</div></div>
+<div class="card"><div class="label">⚔️ Total Wins</div><div class="value">8,325</div></div>
+<div class="card"><div class="label">🎭 Skins Unlocked</div><div class="value">540</div></div>
+<div class="card"><div class="label">⏱️ Hours Spent</div><div class="value">823</div></div>
 </div>
 
 <div class="card panel">
@@ -127,7 +181,119 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 <div class="stat-row"><span>Highest Trophy Brawler</span><strong>Sirius — 2,111</strong></div>
 <div class="stat-row"><span>Highest Win Streak</span><strong>Lou — 31</strong></div>
 <div class="stat-row"><span>Prestiged Brawlers</span><strong>64</strong></div>
-<div class="stat-row"><span>Total Prestige</span><strong>72</strong></div>
+<div class="stat-row"><span>Total Prestige</span><strong>73</strong></div>
+</div>
+</section>
+
+<!-- PLAYER PASSPORT -->
+<section class="section" id="passport">
+<h1>🪪 Player Passport</h1>
+<p class="muted">Official-style player identity card • Gustavs</p>
+
+<div class="passport">
+<div class="passport-top">
+<svg class="passport-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="G B crown logo">
+<defs>
+<linearGradient id="gTurquoise" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#55f2e5"/>
+<stop offset="100%" stop-color="#009eaa"/>
+</linearGradient>
+<linearGradient id="bLime" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#d5ff65"/>
+<stop offset="100%" stop-color="#8bdc24"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#fff0a0"/>
+<stop offset="100%" stop-color="#d69b24"/>
+</linearGradient>
+</defs>
+<!-- G forma -->
+<path d="M151 64
+A70 70 0 1 0 169 111
+L169 105 L111 105 L111 127 L145 127
+A47 47 0 1 1 139 66 Z"
+fill="url(#gTurquoise)" stroke="#b8ffff" stroke-width="3" stroke-linejoin="round"/>
+<!-- B atrodas G iekšpusē un dala G vidusdaļu -->
+<path d="M105 75
+L105 143
+L130 143
+C153 143 159 113 137 108
+C155 98 146 75 126 75 Z
+M120 88 L127 88 C139 88 139 102 127 102 L120 102 Z
+M120 115 L131 115 C144 115 143 130 131 130 L120 130 Z"
+fill="url(#bLime)" stroke="#efffb0" stroke-width="2" stroke-linejoin="round"/>
+<!-- Kronis uz G augšējās vietas -->
+<path d="M56 35 L65 16 L82 30 L99 9 L116 30 L133 16 L142 38 Z"
+fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M59 40 L139 40 L135 49 L63 49 Z" fill="#d69b24"/>
+</svg>
+
+<div class="passport-title">
+<h2>GUSTAVS</h2>
+<p>BRAWL STARS PLAYER PASSPORT</p>
+<span class="passport-tag">⭐ VERIFIED PLAYER PROFILE</span>
+<p style="margin-top:12px">Player since: <strong>20 September 2024</strong></p>
+</div>
+</div>
+
+<div class="passport-ribbon">👑 KING GUSTAVS • CLUB PRESIDENT</div>
+
+<h3 class="passport-section-title">🏆 PLAYER IDENTITY</h3>
+<div class="passport-stats">
+<div class="passport-stat"><span>Total Trophies</span><strong>104,861</strong></div>
+<div class="passport-stat"><span>Prestige Trophies</span><strong>20,443</strong></div>
+<div class="passport-stat"><span>Account Value/Gems</span><strong>300,995</strong></div>
+<div class="passport-stat"><span>Brawlers Unlocked</span><strong>109/109</strong></div>
+<div class="passport-stat"><span>Skins Unlocked</span><strong>540</strong></div>
+<div class="passport-stat"><span>Account Created</span><strong>20.09.2024</strong></div>
+</div>
+
+<h3 class="passport-section-title">⚔️ BATTLE RECORD</h3>
+<div class="passport-stats">
+<div class="passport-stat"><span>Total Wins</span><strong>8,325</strong></div>
+<div class="passport-stat"><span>3v3 Wins</span><strong>4,405</strong></div>
+<div class="passport-stat"><span>Solo Showdown Wins</span><strong>1,289</strong></div>
+<div class="passport-stat"><span>Duo/Trio Showdown Wins</span><strong>2,631</strong></div>
+<div class="passport-stat"><span>Winrate</span><strong>63%</strong></div>
+<div class="passport-stat"><span>Wins per Hour</span><strong>10.1</strong></div>
+<div class="passport-stat"><span>Hours Spent</span><strong>823</strong></div>
+<div class="passport-stat"><span>Highest Win Streak</span><strong>31 • Lou</strong></div>
+</div>
+
+<h3 class="passport-section-title">🌟 PROGRESSION & PRESTIGE</h3>
+<div class="passport-stats">
+<div class="passport-stat"><span>XP Level</span><strong>187</strong></div>
+<div class="passport-stat"><span>XP Points</span><strong>181,116</strong></div>
+<div class="passport-stat"><span>Total Prestige</span><strong>73</strong></div>
+<div class="passport-stat"><span>Prestiged Brawlers</span><strong>64</strong></div>
+<div class="passport-stat"><span>Prestige 2 Brawlers</span><strong>9</strong></div>
+<div class="passport-stat"><span>Progression</span><strong>58%</strong></div>
+<div class="passport-stat"><span>Average Power Level</span><strong>9.68</strong></div>
+<div class="passport-stat"><span>Record Level</span><strong>6</strong></div>
+<div class="passport-stat"><span>Record Points</span><strong>39,310</strong></div>
+</div>
+
+<h3 class="passport-section-title">🏅 RANKED & RECORDS</h3>
+<div class="passport-stats">
+<div class="passport-stat"><span>Highest Ranked League</span><strong>Mythic I</strong></div>
+<div class="passport-stat"><span>Mythic I Achieved</span><strong>3 times</strong></div>
+<div class="passport-stat"><span>Highest Ranked ELO</span><strong>4,702</strong></div>
+<div class="passport-stat"><span>Highest Trophy Brawler</span><strong>Sirius • 2,111</strong></div>
+</div>
+
+<h3 class="passport-section-title">🌌 FAME & CLUB</h3>
+<div class="passport-stats">
+<div class="passport-stat"><span>Fame Level</span><strong>Meteoric Fame 1</strong></div>
+<div class="passport-stat"><span>Credits in Fame</span><strong>99,966</strong></div>
+<div class="passport-stat"><span>Club</span><strong>King Gustavs</strong></div>
+<div class="passport-stat"><span>Club Position</span><strong>President</strong></div>
+<div class="passport-stat"><span>Club Trophies</span><strong>~1.55M</strong></div>
+</div>
+
+<div class="passport-footer">
+<span>GUSTAVS • PLAYER PASSPORT</span>
+<span>BRAWL STARS • EST. 2024</span>
+</div>
 </div>
 </section>
 
@@ -137,34 +303,35 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 
 <div class="card">
 <h2>🏆 Trophies & Prestige</h2>
-<div class="stat-row"><span>Total Trophies</span><strong>103,940</strong></div>
-<div class="stat-row"><span>Prestige Trophies</span><strong>19,802</strong></div>
-<div class="stat-row"><span>Total Prestige</span><strong>72</strong></div>
+<div class="stat-row"><span>Total Trophies</span><strong>104,861</strong></div>
+<div class="stat-row"><span>Prestige Trophies</span><strong>20,443</strong></div>
+<div class="stat-row"><span>Total Prestige</span><strong>73</strong></div>
 <div class="stat-row"><span>Prestiged Brawlers</span><strong>64</strong></div>
-<div class="stat-row"><span>Prestige 2 Brawlers</span><strong>8</strong></div>
-<div class="stat-row"><span>Brawlers</span><strong>108/108</strong></div>
+<div class="stat-row"><span>Prestige 2 Brawlers</span><strong>9</strong></div>
+<div class="stat-row"><span>Brawlers</span><strong>109/109</strong></div>
 <div class="stat-row"><span>Highest Trophy Brawler</span><strong>Sirius — 2,111</strong></div>
 </div>
 
 <div class="card">
 <h2>🎮 Wins & Playtime</h2>
-<div class="stat-row"><span>Total Wins</span><strong>8,270</strong></div>
-<div class="stat-row"><span>3v3 Wins</span><strong>4,380</strong></div>
-<div class="stat-row"><span>Solo Showdown Wins</span><strong>1,288</strong></div>
-<div class="stat-row"><span>Duo/Trio Showdown Wins</span><strong>2,602</strong></div>
+<div class="stat-row"><span>Total Wins</span><strong>8,325</strong></div>
+<div class="stat-row"><span>3v3 Wins</span><strong>4,405</strong></div>
+<div class="stat-row"><span>Solo Showdown Wins</span><strong>1,289</strong></div>
+<div class="stat-row"><span>Duo/Trio Showdown Wins</span><strong>2,631</strong></div>
 <div class="stat-row"><span>Wins per Hour</span><strong>10.1</strong></div>
-<div class="stat-row"><span>Hours Spent</span><strong>819</strong></div>
+<div class="stat-row"><span>Hours Spent</span><strong>823</strong></div>
 </div>
 
 <div class="card">
 <h2>⭐ Account Progress</h2>
-<div class="stat-row"><span>Account Value</span><strong>296,607</strong></div>
+<div class="stat-row"><span>Account Value/Gems</span><strong>300,995</strong></div>
 <div class="stat-row"><span>XP Level</span><strong>187</strong></div>
-<div class="stat-row"><span>XP Points</span><strong>180,264</strong></div>
-<div class="stat-row"><span>Skins Unlocked</span><strong>533</strong></div>
+<div class="stat-row"><span>XP Points</span><strong>181,116</strong></div>
+<div class="stat-row"><span>Skins Unlocked</span><strong>540</strong></div>
 <div class="stat-row"><span>Progression</span><strong>58%</strong></div>
-<div class="stat-row"><span>Winrate</span><strong>62%</strong></div>
-<div class="stat-row"><span>Average Power Level</span><strong>9.52</strong></div>
+<div class="stat-row"><span>Winrate</span><strong>63%</strong></div>
+<div class="stat-row"><span>Average Power Level</span><strong>9.68</strong></div>
+<div class="stat-row"><span>Account Created</span><strong>20.09.2024</strong></div>
 </div>
 
 <div class="card">
@@ -180,7 +347,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 <div class="card">
 <h2>🌌 Fame</h2>
 <div class="stat-row"><span>Fame Level</span><strong>Meteoric Fame 1</strong></div>
-<div class="stat-row"><span>Credits in Fame</span><strong>95,996</strong></div>
+<div class="stat-row"><span>Credits in Fame</span><strong>99,966</strong></div>
 </div>
 
 <div class="card">
@@ -308,22 +475,22 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 </div>
 
 <footer>
-Gustavs Brawl Stars Stats v3.7v • Personal fan-made statistics page<br>
+Gustavs Brawl Stars Stats v3.8v • Personal fan-made statistics page<br>
 Not affiliated with Supercell.
 </footer>
 
 <script>
 const account={
-trophies:103940,prestigeTrophies:19802,accountValue:296607,
-xpLevel:187,xpPoints:180264,totalWins:8270,threeV3Wins:4380,
-soloWins:1288,duoWins:2602,winsPerHour:10.1,hoursSpent:819,
+trophies:104861,prestigeTrophies:20443,accountValue:300995,
+xpLevel:187,xpPoints:181116,totalWins:8325,threeV3Wins:4405,
+soloWins:1289,duoWins:2631,winsPerHour:10.1,hoursSpent:823,
 clubName:"King Gustavs",clubRole:"President",clubTrophies:1550000,
-highestBrawler:"Sirius",highestBrawlerTrophies:2111,skins:533,
+highestBrawler:"Sirius",highestBrawlerTrophies:2111,skins:540,
 highestRank:"Mythic I",mythic1Times:3,elo:4702,recordPoints:39310,
 highestWinStreak:31,streakBrawler:"Lou",prestigedBrawlers:64,
-prestige:72,p2Brawlers:8,brawlersUnlocked:"108/108",recordLevel:6,
-progression:58,fameLevel:"Meteoric Fame 1",fameCredits:95996,
-averagePowerLevel:9.52,winrate:62
+prestige:73,p2Brawlers:9,brawlersUnlocked:"109/109",recordLevel:6,
+progression:58,fameLevel:"Meteoric Fame 1",fameCredits:99966,
+averagePowerLevel:9.68,winrate:63,accountCreated:"20.09.2024"
 };
 
 function trophyScore(v){return Math.min(v/15000,10)}
