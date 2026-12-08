@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gustavs Brawl Stars Stats v3.8</title>
+<title>Gustavs Brawl Stars Stats v3.9</title>
 <style>
 :root{
 --bg:#0b1020;--panel:#141d32;--text:#f4f7ff;
@@ -74,57 +74,99 @@ footer{border-top:1px solid var(--border);color:var(--muted);text-align:center;p
 
 /* PLAYER PASSPORT */
 .passport{
-max-width:850px;margin:20px auto;padding:25px;
-border-radius:24px;
+max-width:850px;margin:20px auto;padding:25px;border-radius:24px;
 background:linear-gradient(145deg,#172b4a,#0b1428);
-border:2px solid #d5b45b;
-box-shadow:0 15px 45px #0008;
+border:2px solid #d5b45b;box-shadow:0 15px 45px #0008;
 }
-.passport-top{
-display:flex;align-items:center;justify-content:space-between;
-gap:20px;flex-wrap:wrap;border-bottom:1px solid #52617b;
-padding-bottom:20px;
-}
-.passport-logo{
-width:145px;height:145px;flex-shrink:0;
-}
+.passport-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #52617b;padding-bottom:20px}
+.passport-logo{width:145px;height:145px;flex-shrink:0}
 .passport-title h2{font-size:28px;color:#ffca28;margin:0 0 8px}
 .passport-title p{color:#aab8d2;margin:5px 0}
-.passport-tag{
-display:inline-block;background:#253c5e;color:#73d8ff;
-padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold;
-}
-.passport-stats{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
-gap:12px;margin-top:20px;
-}
-.passport-stat{
-background:#0d192e;border:1px solid #344969;
-padding:14px;border-radius:13px;
-}
+.passport-tag{display:inline-block;background:#253c5e;color:#73d8ff;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.passport-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-top:20px}
+.passport-stat{background:#0d192e;border:1px solid #344969;padding:14px;border-radius:13px}
 .passport-stat span{display:block;color:#9eacc8;font-size:12px}
-.passport-stat strong{
-display:block;font-size:21px;color:#fff;margin-top:7px;
-overflow-wrap:anywhere;
+.passport-stat strong{display:block;font-size:21px;color:#fff;margin-top:7px;overflow-wrap:anywhere}
+.passport-section-title{color:#ffca28;margin:25px 0 10px;font-size:16px}
+.passport-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:15px;border-top:1px solid #52617b;color:#9eacc8;font-size:12px}
+.passport-ribbon{margin-top:15px;padding:10px;text-align:center;background:linear-gradient(90deg,#8c6b24,#f6d77a,#8c6b24);color:#172033;font-weight:900;border-radius:8px}
+
+/* GUSTAVS AWARDS */
+.awards-intro{
+text-align:center;padding:24px;margin:15px 0 25px;
+background:linear-gradient(135deg,#172b4a,#10182c);
+border:1px solid #405880;border-radius:18px;
 }
-.passport-section-title{
-color:#ffca28;margin:25px 0 10px;font-size:16px;
+.awards-intro h2{color:#ffca28;font-size:26px;margin-bottom:8px}
+.awards-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:20px;
 }
-.passport-footer{
-display:flex;justify-content:space-between;gap:10px;
-flex-wrap:wrap;margin-top:22px;padding-top:15px;
-border-top:1px solid #52617b;color:#9eacc8;font-size:12px;
+.award-card{
+position:relative;overflow:hidden;text-align:center;padding:18px 14px 20px;
+border-radius:19px;border:1px solid #344969;
+background:linear-gradient(145deg,#17243c,#0d1527 75%);
+box-shadow:0 12px 30px #0005;
 }
-.passport-ribbon{
-margin-top:15px;padding:10px;text-align:center;
-background:linear-gradient(90deg,#8c6b24,#f6d77a,#8c6b24);
-color:#172033;font-weight:900;border-radius:8px;
+.award-card:before{
+content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+background:radial-gradient(circle at 50% 25%,var(--glow),transparent 65%);
 }
+.award-card h3{position:relative;font-size:16px;letter-spacing:1px;margin:7px 0;color:var(--award)}
+.award-card p{position:relative;color:#aab8d2;font-size:12px;line-height:1.5;min-height:35px;margin:6px 0}
+.award-status{
+position:relative;display:inline-block;margin-top:8px;padding:5px 10px;
+border-radius:20px;font-size:10px;font-weight:900;letter-spacing:1px;
+background:#25344d;color:var(--award);border:1px solid var(--award);
+}
+.award-stage{
+position:relative;height:205px;display:grid;place-items:center;
+perspective:850px;touch-action:pan-y;cursor:grab;user-select:none;
+}
+.award-stage:active{cursor:grabbing}
+.award-model{
+position:relative;width:150px;height:165px;
+transform-style:preserve-3d;
+animation:awardSpin 8s linear infinite;
+filter:drop-shadow(0 15px 12px #0009);
+}
+.award-stage:hover .award-model{animation-play-state:paused}
+@keyframes awardSpin{
+from{transform:rotateY(0deg) rotateX(-7deg)}
+to{transform:rotateY(360deg) rotateX(-7deg)}
+}
+.award-model svg{
+width:100%;height:100%;overflow:visible;
+transform:translateZ(12px);
+}
+.award-model:after{
+content:"";position:absolute;left:25%;right:25%;bottom:-7px;height:15px;
+border-radius:50%;background:var(--glow);filter:blur(13px);opacity:.8;
+transform:rotateX(70deg) translateZ(-10px);
+}
+.award-card.mythic{--award:#d58cff;--glow:#a33cff}
+.award-card.diamond{--award:#59f4ee;--glow:#00d9d4}
+.award-card.prestige{--award:#f7d8ff;--glow:#ff4dff}
+.award-card.veteran{--award:#a8ff35;--glow:#75ff00}
+.award-card.record{--award:#ff5656;--glow:#e21b1b}
+.award-card.streak{--award:#ffbd36;--glow:#ff5a00}
+.award-card.p2{--award:#ff4769;--glow:#ff003c}
+.award-card.club{--award:#fff1a0;--glow:#baffff}
+.award-card.meteor{--award:#ffb12c;--glow:#ff6500}
+.award-card.days{--award:#ff8b38;--glow:#ff3b00}
+.award-note{
+margin-top:24px;padding:15px;border-radius:13px;
+background:#0d192e;border:1px solid #344969;
+color:#aab8d2;font-size:12px;line-height:1.6;
+}
+.award-number{font-size:24px;font-weight:900;fill:white;stroke:#431d45;stroke-width:1px;paint-order:stroke}
+.award-label{font-size:8px;font-weight:900;letter-spacing:1px;fill:#fff;text-anchor:middle}
 @media(max-width:500px){
 .logo{font-size:24px}main{padding:16px 10px 35px}.card{padding:14px}.value{font-size:23px}
-.passport{padding:16px}.passport-logo{width:110px;height:110px}
-.passport-title h2{font-size:22px}
+.passport{padding:16px}.passport-logo{width:110px;height:110px}.passport-title h2{font-size:22px}
+.awards-grid{grid-template-columns:1fr}
 }
+@media(prefers-reduced-motion:reduce){.award-model{animation:none}}
 </style>
 </head>
 <body>
@@ -132,12 +174,13 @@ color:#172033;font-weight:900;border-radius:8px;
 <header>
 <div class="logo">⭐ GUSTAVS BRAWL STARS</div>
 <p>Account Statistics • Scores • Progress</p>
-<span class="version">VERSION 3.8v</span>
+<span class="version">VERSION 3.9v</span>
 </header>
 
 <nav id="navigation">
 <button class="active" onclick="showSection('home',this)">🏠 Home</button>
 <button onclick="showSection('passport',this)">🪪 Player Passport</button>
+<button onclick="showSection('awards',this)">🏆 Gustavs Awards</button>
 <button onclick="showSection('stats',this)">📊 Account Stats</button>
 <button onclick="showSection('scores',this)">🏆 Scores</button>
 <button onclick="showSection('checker',this)">🔎 Account Checker</button>
@@ -155,7 +198,6 @@ color:#172033;font-weight:900;border-radius:8px;
 <p class="muted">Manuāli atjaunināta statistika • 08.12.2026.</p>
 <span class="badge">King Gustavs • President</span>
 </div>
-
 <div class="big-score">
 <div class="small">TOTAL ACCOUNT SCORE</div>
 <div class="number" id="totalScoreHome">--/10</div>
@@ -163,7 +205,6 @@ color:#172033;font-weight:900;border-radius:8px;
 <div class="progress"><div id="totalBarHome" style="width:0%"></div></div>
 <p class="small">Average score from 17 criteria</p>
 </div>
-
 <div class="grid">
 <div class="card"><div class="label">🏆 Total Trophies</div><div class="value">104,861</div></div>
 <div class="card"><div class="label">✨ Prestige Trophies</div><div class="value">20,443</div></div>
@@ -172,7 +213,6 @@ color:#172033;font-weight:900;border-radius:8px;
 <div class="card"><div class="label">🎭 Skins Unlocked</div><div class="value">540</div></div>
 <div class="card"><div class="label">⏱️ Hours Spent</div><div class="value">823</div></div>
 </div>
-
 <div class="card panel">
 <h2>Account Overview</h2>
 <div class="stat-row"><span>Club</span><strong>King Gustavs</strong></div>
@@ -189,45 +229,19 @@ color:#172033;font-weight:900;border-radius:8px;
 <section class="section" id="passport">
 <h1>🪪 Player Passport</h1>
 <p class="muted">Official-style player identity card • Gustavs</p>
-
 <div class="passport">
 <div class="passport-top">
 <svg class="passport-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="G B crown logo">
 <defs>
-<linearGradient id="gTurquoise" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="#55f2e5"/>
-<stop offset="100%" stop-color="#009eaa"/>
-</linearGradient>
-<linearGradient id="bLime" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="#d5ff65"/>
-<stop offset="100%" stop-color="#8bdc24"/>
-</linearGradient>
-<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#fff0a0"/>
-<stop offset="100%" stop-color="#d69b24"/>
-</linearGradient>
+<linearGradient id="gTurquoise" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#55f2e5"/><stop offset="100%" stop-color="#009eaa"/></linearGradient>
+<linearGradient id="bLime" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d5ff65"/><stop offset="100%" stop-color="#8bdc24"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff0a0"/><stop offset="100%" stop-color="#d69b24"/></linearGradient>
 </defs>
-<!-- G forma -->
-<path d="M151 64
-A70 70 0 1 0 169 111
-L169 105 L111 105 L111 127 L145 127
-A47 47 0 1 1 139 66 Z"
-fill="url(#gTurquoise)" stroke="#b8ffff" stroke-width="3" stroke-linejoin="round"/>
-<!-- B atrodas G iekšpusē un dala G vidusdaļu -->
-<path d="M105 75
-L105 143
-L130 143
-C153 143 159 113 137 108
-C155 98 146 75 126 75 Z
-M120 88 L127 88 C139 88 139 102 127 102 L120 102 Z
-M120 115 L131 115 C144 115 143 130 131 130 L120 130 Z"
-fill="url(#bLime)" stroke="#efffb0" stroke-width="2" stroke-linejoin="round"/>
-<!-- Kronis uz G augšējās vietas -->
-<path d="M56 35 L65 16 L82 30 L99 9 L116 30 L133 16 L142 38 Z"
-fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M151 64 A70 70 0 1 0 169 111 L169 105 L111 105 L111 127 L145 127 A47 47 0 1 1 139 66 Z" fill="url(#gTurquoise)" stroke="#b8ffff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M105 75 L105 143 L130 143 C153 143 159 113 137 108 C155 98 146 75 126 75 Z M120 88 L127 88 C139 88 139 102 127 102 L120 102 Z M120 115 L131 115 C144 115 143 130 131 130 L120 130 Z" fill="url(#bLime)" stroke="#efffb0" stroke-width="2" stroke-linejoin="round"/>
+<path d="M56 35 L65 16 L82 30 L99 9 L116 30 L133 16 L142 38 Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <path d="M59 40 L139 40 L135 49 L63 49 Z" fill="#d69b24"/>
 </svg>
-
 <div class="passport-title">
 <h2>GUSTAVS</h2>
 <p>BRAWL STARS PLAYER PASSPORT</p>
@@ -235,9 +249,7 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <p style="margin-top:12px">Player since: <strong>20 September 2024</strong></p>
 </div>
 </div>
-
 <div class="passport-ribbon">👑 KING GUSTAVS • CLUB PRESIDENT</div>
-
 <h3 class="passport-section-title">🏆 PLAYER IDENTITY</h3>
 <div class="passport-stats">
 <div class="passport-stat"><span>Total Trophies</span><strong>104,861</strong></div>
@@ -247,7 +259,6 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="passport-stat"><span>Skins Unlocked</span><strong>540</strong></div>
 <div class="passport-stat"><span>Account Created</span><strong>20.09.2024</strong></div>
 </div>
-
 <h3 class="passport-section-title">⚔️ BATTLE RECORD</h3>
 <div class="passport-stats">
 <div class="passport-stat"><span>Total Wins</span><strong>8,325</strong></div>
@@ -259,7 +270,6 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="passport-stat"><span>Hours Spent</span><strong>823</strong></div>
 <div class="passport-stat"><span>Highest Win Streak</span><strong>31 • Lou</strong></div>
 </div>
-
 <h3 class="passport-section-title">🌟 PROGRESSION & PRESTIGE</h3>
 <div class="passport-stats">
 <div class="passport-stat"><span>XP Level</span><strong>187</strong></div>
@@ -272,7 +282,6 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="passport-stat"><span>Record Level</span><strong>6</strong></div>
 <div class="passport-stat"><span>Record Points</span><strong>39,310</strong></div>
 </div>
-
 <h3 class="passport-section-title">🏅 RANKED & RECORDS</h3>
 <div class="passport-stats">
 <div class="passport-stat"><span>Highest Ranked League</span><strong>Mythic I</strong></div>
@@ -280,7 +289,6 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="passport-stat"><span>Highest Ranked ELO</span><strong>4,702</strong></div>
 <div class="passport-stat"><span>Highest Trophy Brawler</span><strong>Sirius • 2,111</strong></div>
 </div>
-
 <h3 class="passport-section-title">🌌 FAME & CLUB</h3>
 <div class="passport-stats">
 <div class="passport-stat"><span>Fame Level</span><strong>Meteoric Fame 1</strong></div>
@@ -289,18 +297,263 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="passport-stat"><span>Club Position</span><strong>President</strong></div>
 <div class="passport-stat"><span>Club Trophies</span><strong>~1.55M</strong></div>
 </div>
-
-<div class="passport-footer">
-<span>GUSTAVS • PLAYER PASSPORT</span>
-<span>BRAWL STARS • EST. 2024</span>
+<div class="passport-footer"><span>GUSTAVS • PLAYER PASSPORT</span><span>BRAWL STARS • EST. 2024</span></div>
 </div>
+</section>
+
+<!-- GUSTAVS AWARDS -->
+<section class="section" id="awards">
+<h1>🏆 Gustavs Awards</h1>
+<p class="muted">A collection of special 3D achievements earned by Gustavs.</p>
+<div class="awards-intro">
+<h2>THE HALL OF FAME</h2>
+<p>10 exclusive awards • Rotating 3D trophies</p>
+<p class="small">Velc peli vai pirkstu pa trofeju, lai to pagrieztu.</p>
+</div>
+
+<div class="awards-grid">
+
+<!-- 1 MYTHIC -->
+<div class="award-card mythic">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs>
+<linearGradient id="mythicG" x2="1" y2="1"><stop stop-color="#fff0ff"/><stop offset=".35" stop-color="#d58cff"/><stop offset=".7" stop-color="#7624bb"/><stop offset="1" stop-color="#30105c"/></linearGradient>
+</defs>
+<path d="M80 10 L112 32 L145 70 L125 130 L80 163 L35 130 L15 70 L48 32Z" fill="#35105d" stroke="#f0c4ff" stroke-width="5"/>
+<path d="M80 17 L108 38 L137 72 L119 125 L80 153 L41 125 L23 72 L52 38Z" fill="url(#mythicG)" stroke="#fff" stroke-width="2"/>
+<path d="M80 17 L80 153 L41 125 L23 72 L52 38Z" fill="#fff" opacity=".15"/>
+<path d="M80 17 L108 38 L80 82 L52 38Z" fill="#f5d6ff" opacity=".65"/>
+<path d="M23 72 L80 82 L41 125Z" fill="#a33bdb"/>
+<path d="M137 72 L80 82 L119 125Z" fill="#6d25a6"/>
+<path d="M41 125 L80 82 L80 153Z" fill="#8f39c4"/>
+<path d="M119 125 L80 82 L80 153Z" fill="#4a187c"/>
+<text x="80" y="105" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">MYTHIC</text>
+</svg>
+</div>
+</div>
+<h3>MYTHIC ACHIEVEMENT</h3>
+<p>Mythic I sasniegts 3 reizes. Mistiska violeta kristāla trofeja.</p>
+<span class="award-status">✓ UNLOCKED • 3 TIMES</span>
+</div>
+
+<!-- 2 100K -->
+<div class="award-card diamond">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="dia" x2="1" y2="1"><stop stop-color="#eaffff"/><stop offset=".3" stop-color="#65fff4"/><stop offset=".65" stop-color="#00b8c5"/><stop offset="1" stop-color="#075d8c"/></linearGradient></defs>
+<path d="M50 72 H110 L100 130 H60Z" fill="url(#dia)" stroke="#d7ffff" stroke-width="4"/>
+<path d="M50 72 L35 48 H125 L110 72Z" fill="#29dcd8" stroke="#cfffff" stroke-width="3"/>
+<path d="M35 48 L55 28 H105 L125 48Z" fill="#b9ffff" stroke="#fff" stroke-width="3"/>
+<path d="M55 28 L80 48 L105 28 L95 48 H65Z" fill="#36bfc9"/>
+<path d="M60 130 H100 L112 145 H48Z" fill="#168b9d"/>
+<path d="M48 145 H112 V155 H48Z" fill="#70f7ee" stroke="#eaffff" stroke-width="2"/>
+<path d="M56 21 L62 8 L80 18 L98 8 L104 21 L96 29 H64Z" fill="#ffd64d" stroke="#fff0a0" stroke-width="3"/>
+<path d="M58 25 H102 L98 33 H62Z" fill="#d58a13"/>
+<text x="80" y="101" text-anchor="middle" fill="#fff" font-size="15" font-weight="900">100K</text>
+</svg>
+</div>
+</div>
+<h3>100K TROPHY KING</h3>
+<p>100 000+ trofejas. Tirkīzzils dimanta kauss ar zelta kroni.</p>
+<span class="award-status">✓ UNLOCKED • 104,861</span>
+</div>
+
+<!-- 3 PRESTIGE -->
+<div class="award-card prestige">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="prestigeG" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ff70f4"/><stop offset=".7" stop-color="#8c35ff"/><stop offset="1" stop-color="#2824a8"/></linearGradient></defs>
+<path d="M53 62 Q20 10 5 35 Q10 77 48 94 L55 110Z" fill="#ff4fdb" stroke="#ffe0ff" stroke-width="3"/>
+<path d="M107 62 Q140 10 155 35 Q150 77 112 94 L105 110Z" fill="#35e9ff" stroke="#e5ffff" stroke-width="3"/>
+<path d="M52 72 L80 88 L108 72 L102 132 L80 150 L58 132Z" fill="url(#prestigeG)" stroke="#fff" stroke-width="4"/>
+<path d="M52 72 L80 88 L80 150 L58 132Z" fill="#ff68c9" opacity=".5"/>
+<path d="M108 72 L80 88 L80 150 L102 132Z" fill="#5244db" opacity=".55"/>
+<path d="M60 132 H100 L111 145 H49Z" fill="#b94dff"/>
+<path d="M45 145 H115 V155 H45Z" fill="#f5d6ff"/>
+<text id="prestigeAwardNumber" x="80" y="118" text-anchor="middle" fill="#fff" font-size="29" font-weight="900">73</text>
+<text x="80" y="169" text-anchor="middle" fill="#fff" font-size="8" font-weight="900">PRESTIGE</text>
+</svg>
+</div>
+</div>
+<h3>PRESTIGE MASTER</h3>
+<p>Neona trofeja ar varavīksnes spārniem. Skaitlis seko kopējam Prestige.</p>
+<span class="award-status" id="prestigeAwardStatus">✓ 73 PRESTIGE</span>
+</div>
+
+<!-- 4 VETERAN -->
+<div class="award-card veteran">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="limeG" x2="1" y2="1"><stop stop-color="#f2ffad"/><stop offset=".45" stop-color="#aaff21"/><stop offset="1" stop-color="#438b08"/></linearGradient></defs>
+<path d="M80 18 C60 38 25 45 38 90 C44 115 60 130 80 139 C100 130 116 115 122 90 C135 45 100 38 80 18Z" fill="url(#limeG)" stroke="#eaffb5" stroke-width="5"/>
+<path d="M80 32 C66 55 48 60 52 89 C56 108 68 119 80 124 C92 119 104 108 108 89 C112 60 94 55 80 32Z" fill="#d6ff78" opacity=".6"/>
+<path d="M57 139 H103 L113 151 H47Z" fill="#5f9e10"/>
+<path d="M43 151 H117 V160 H43Z" fill="#aaff21" stroke="#eaffb5" stroke-width="2"/>
+<text x="80" y="91" text-anchor="middle" fill="#315c0a" font-size="18" font-weight="900">2 YEARS</text>
+<text x="80" y="108" text-anchor="middle" fill="#315c0a" font-size="9" font-weight="900">VETERAN</text>
+</svg>
+</div>
+</div>
+<h3>VETERAN ACCOUNT</h3>
+<p>Kontam ir vairāk nekā 2 gadi. Laima zaļa veterāna trofeja.</p>
+<span class="award-status">✓ UNLOCKED • 2+ YEARS</span>
+</div>
+
+<!-- 5 RECORD COLUMN -->
+<div class="award-card record">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="columnG" x2="1" y2="0"><stop stop-color="#641010"/><stop offset=".25" stop-color="#ff7770"/><stop offset=".5" stop-color="#b51d25"/><stop offset=".8" stop-color="#ff4c4c"/><stop offset="1" stop-color="#641010"/></linearGradient></defs>
+<path d="M35 35 H125 V48 H35Z" fill="#ff7770" stroke="#ffd0c9" stroke-width="2"/>
+<path d="M43 49 H117 V137 H43Z" fill="url(#columnG)" stroke="#ff9a91" stroke-width="3"/>
+<path d="M52 52 V132 M68 52 V132 M92 52 V132 M108 52 V132" stroke="#681016" stroke-width="5" opacity=".6"/>
+<path d="M30 137 H130 V150 H30Z" fill="#b51d25" stroke="#ff8d8d" stroke-width="3"/>
+<path d="M22 150 H138 V161 H22Z" fill="#76121b" stroke="#ffaaa2" stroke-width="3"/>
+<path d="M27 27 L40 12 H120 L133 27 L125 35 H35Z" fill="#d83239" stroke="#ffaaa2" stroke-width="3"/>
+<text x="80" y="102" text-anchor="middle" fill="#fff" font-size="20" font-weight="900">LVL 6</text>
+</svg>
+</div>
+</div>
+<h3>RECORD BREAKER</h3>
+<p>Sarkana sengrieķu arhitektūras kolonna par Record Level 6.</p>
+<span class="award-status">✓ UNLOCKED • RECORD LVL 6</span>
+</div>
+
+<!-- 6 WIN STREAK -->
+<div class="award-card streak">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="fireG" x2="0" y2="1"><stop stop-color="#fff9a6"/><stop offset=".3" stop-color="#ffcf32"/><stop offset=".65" stop-color="#ff701b"/><stop offset="1" stop-color="#b51a08"/></linearGradient></defs>
+<path d="M80 8 C96 37 130 48 119 91 C115 117 98 142 80 151 C62 142 45 117 41 91 C30 48 64 37 80 8Z" fill="url(#fireG)" stroke="#ffeaa0" stroke-width="4"/>
+<path d="M80 43 C98 68 104 81 94 108 C91 119 85 127 80 131 C75 127 69 119 66 108 C56 81 62 68 80 43Z" fill="#fff4b0"/>
+<path d="M80 71 C92 89 91 103 80 117 C69 103 68 89 80 71Z" fill="#ff9b16"/>
+<path d="M52 145 H108 L118 155 H42Z" fill="#d64a0c"/>
+<path d="M38 155 H122 V164 H38Z" fill="#ffb52e" stroke="#ffe7a0" stroke-width="2"/>
+<text x="80" y="103" text-anchor="middle" fill="#7d2100" font-size="22" font-weight="900">31</text>
+</svg>
+</div>
+</div>
+<h3>WIN STREAK LEGEND</h3>
+<p>Zelta uguns trofeja par Lou 31 uzvaru sēriju.</p>
+<span class="award-status">✓ UNLOCKED • LOU 31</span>
+</div>
+
+<!-- 7 PRESTIGE 2 -->
+<div class="award-card p2">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="p2G" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ff5578"/><stop offset=".75" stop-color="#e00045"/><stop offset="1" stop-color="#650021"/></linearGradient></defs>
+<path d="M50 66 Q16 15 5 42 Q9 82 48 101 L58 110Z" fill="#ff204d" stroke="#ffb2c4" stroke-width="3"/>
+<path d="M110 66 Q144 15 155 42 Q151 82 112 101 L102 110Z" fill="#ff204d" stroke="#ffb2c4" stroke-width="3"/>
+<path d="M50 57 H110 L101 133 L80 149 L59 133Z" fill="url(#p2G)" stroke="#ffd1dc" stroke-width="4"/>
+<path d="M60 133 H100 L111 146 H49Z" fill="#a80037"/>
+<path d="M43 146 H117 V157 H43Z" fill="#ff5177" stroke="#ffc2d1" stroke-width="2"/>
+<text id="p2AwardNumber" x="80" y="111" text-anchor="middle" fill="#fff" font-size="34" font-weight="900">9</text>
+<text x="80" y="170" text-anchor="middle" fill="#fff" font-size="8" font-weight="900">PRESTIGE 2</text>
+</svg>
+</div>
+</div>
+<h3>PRESTIGE 2 MASTER</h3>
+<p>Neona sarkana spārnota trofeja. Skaitlis mainās līdz ar P2 brawleru skaitu.</p>
+<span class="award-status" id="p2AwardStatus">✓ 9 PRESTIGE 2</span>
+</div>
+
+<!-- 8 CLUB -->
+<div class="award-card club">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="rainbowCup" x2="1" y2="1"><stop stop-color="#ff4141"/><stop offset=".2" stop-color="#ffb52b"/><stop offset=".4" stop-color="#faff5c"/><stop offset=".6" stop-color="#4dffae"/><stop offset=".8" stop-color="#49aaff"/><stop offset="1" stop-color="#d45bff"/></linearGradient></defs>
+<path d="M50 49 H110 L101 125 Q80 146 59 125Z" fill="url(#rainbowCup)" stroke="#fff" stroke-width="4"/>
+<path d="M50 55 H24 Q22 94 60 100 L61 83 Q39 80 39 67 H50Z" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M110 55 H136 Q138 94 100 100 L99 83 Q121 80 121 67 H110Z" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M65 125 H95 L108 143 H52Z" fill="#d2a7ff"/>
+<path d="M42 143 H118 V155 H42Z" fill="url(#rainbowCup)" stroke="#fff" stroke-width="3"/>
+<text x="80" y="81" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">TOP 200</text>
+<text x="80" y="94" text-anchor="middle" fill="#fff" font-size="8" font-weight="900">LATVIA</text>
+<text x="80" y="112" text-anchor="middle" fill="#fff" font-size="7" font-weight="900">OVER 1,5M</text>
+<text x="80" y="121" text-anchor="middle" fill="#fff" font-size="6" font-weight="900">TROPHYS</text>
+</svg>
+</div>
+</div>
+<h3>LATVIAN CLUB PRESIDENT</h3>
+<p>Kluba prezidents. Top 200 in Latvia • Over 1,5M club trophies.</p>
+<span class="award-status">✓ KING GUSTAVS • PRESIDENT</span>
+</div>
+
+<!-- 9 METEORIC FAME -->
+<div class="award-card meteor">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs>
+<linearGradient id="meteorRock" x2="1" y2="1">
+<stop stop-color="#fff1a1"/><stop offset=".18" stop-color="#ffad24"/><stop offset=".45" stop-color="#1b1b20"/><stop offset=".75" stop-color="#08090d"/><stop offset="1" stop-color="#ff5b0a"/>
+</linearGradient>
+<linearGradient id="meteorFire" x2="0" y2="1">
+<stop stop-color="#fffcb0"/><stop offset=".35" stop-color="#ffbd21"/><stop offset=".7" stop-color="#ff5b0b"/><stop offset="1" stop-color="#a51a08"/>
+</linearGradient>
+</defs>
+<path d="M16 43 Q-2 21 9 9 Q35 22 43 33 Q22 1 46 2 Q65 21 67 34 Q66 8 89 7 Q100 28 91 44 Q128 15 143 35 Q130 57 115 66 Q153 54 155 81 Q135 101 118 103 Q145 120 127 143 Q105 143 91 126 Q82 159 61 171 Q39 151 48 126 Q15 148 5 126 Q14 102 36 88 Q2 88 1 66Z" fill="url(#meteorFire)" opacity=".95"/>
+<path d="M47 36 L88 22 L130 53 L119 105 L82 139 L36 108 L25 68Z" fill="url(#meteorRock)" stroke="#ffad24" stroke-width="4"/>
+<path d="M47 36 L82 65 L25 68Z" fill="#ffb32a"/>
+<path d="M88 22 L82 65 L130 53Z" fill="#1b1b20"/>
+<path d="M25 68 L82 65 L36 108Z" fill="#ff690e"/>
+<path d="M130 53 L82 65 L119 105Z" fill="#050609"/>
+<path d="M36 108 L82 65 L82 139Z" fill="#25252a"/>
+<path d="M119 105 L82 65 L82 139Z" fill="#090a0d"/>
+<path d="M56 47 L75 40 L68 64 L47 77Z" fill="#fff0a0" opacity=".85"/>
+<text x="82" y="91" text-anchor="middle" fill="#ffe46b" font-size="10" font-weight="900">METEORIC</text>
+<text x="82" y="103" text-anchor="middle" fill="#ff9d19" font-size="10" font-weight="900">FAME</text>
+<text x="82" y="116" text-anchor="middle" fill="#fff" font-size="8" font-weight="900">I</text>
+</svg>
+</div>
+</div>
+<h3>METEORIC FAME</h3>
+<p>Liela meteora trofeja ar melnu akmeni, oranžām liesmām un dzeltenu kvēli.</p>
+<span class="award-status">✓ METEORIC FAME 1</span>
+</div>
+
+<!-- 10 300 DAY STREAK -->
+<div class="award-card days">
+<div class="award-stage" data-rotate>
+<div class="award-model">
+<svg viewBox="0 0 160 180">
+<defs><linearGradient id="dayFire" x2="0" y2="1"><stop stop-color="#fff8b0"/><stop offset=".25" stop-color="#ffdb42"/><stop offset=".55" stop-color="#ff7a16"/><stop offset="1" stop-color="#c51c08"/></linearGradient></defs>
+<path d="M80 8 C99 37 143 46 128 100 C120 132 99 151 80 162 C61 151 40 132 32 100 C17 46 61 37 80 8Z" fill="url(#dayFire)" stroke="#ffe6a1" stroke-width="4"/>
+<path d="M80 37 C95 61 108 80 96 111 C92 124 86 135 80 139 C74 135 68 124 64 111 C52 80 65 61 80 37Z" fill="#fff3a1"/>
+<path d="M80 72 C94 93 89 111 80 122 C71 111 66 93 80 72Z" fill="#ff8119"/>
+<path d="M48 145 H112 L122 155 H38Z" fill="#bd340d"/>
+<path d="M34 155 H126 V165 H34Z" fill="#ffad27" stroke="#ffe9a4" stroke-width="2"/>
+<text x="80" y="104" text-anchor="middle" fill="#8b2100" font-size="19" font-weight="900">300+</text>
+<text x="80" y="119" text-anchor="middle" fill="#8b2100" font-size="8" font-weight="900">DAYS</text>
+</svg>
+</div>
+</div>
+<h3>300+ DAY STREAK</h3>
+<p>Īpaša uguns trofeja par 300+ dienu streak sasniegumu.</p>
+<span class="award-status">🔥 300+ DAY STREAK</span>
+</div>
+
+</div>
+
+<div class="award-note">
+<strong style="color:#ffca28">🖱️ 3D CONTROLS</strong><br>
+Katra trofeja nepārtraukti griežas. Uzliec peli uz trofejas, lai apturētu automātisko rotāciju, un velc pa kreisi vai pa labi, lai to apskatītu no dažādiem leņķiem. Telefonā izmanto pirkstu.
 </div>
 </section>
 
 <section class="section" id="stats">
 <h1>📊 Account Stats</h1>
 <div class="two-col">
-
 <div class="card">
 <h2>🏆 Trophies & Prestige</h2>
 <div class="stat-row"><span>Total Trophies</span><strong>104,861</strong></div>
@@ -311,7 +564,6 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="stat-row"><span>Brawlers</span><strong>109/109</strong></div>
 <div class="stat-row"><span>Highest Trophy Brawler</span><strong>Sirius — 2,111</strong></div>
 </div>
-
 <div class="card">
 <h2>🎮 Wins & Playtime</h2>
 <div class="stat-row"><span>Total Wins</span><strong>8,325</strong></div>
@@ -321,7 +573,6 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="stat-row"><span>Wins per Hour</span><strong>10.1</strong></div>
 <div class="stat-row"><span>Hours Spent</span><strong>823</strong></div>
 </div>
-
 <div class="card">
 <h2>⭐ Account Progress</h2>
 <div class="stat-row"><span>Account Value/Gems</span><strong>300,995</strong></div>
@@ -333,7 +584,6 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="stat-row"><span>Average Power Level</span><strong>9.68</strong></div>
 <div class="stat-row"><span>Account Created</span><strong>20.09.2024</strong></div>
 </div>
-
 <div class="card">
 <h2>🏅 Records & Ranked</h2>
 <div class="stat-row"><span>Highest Ranked League</span><strong>Mythic I</strong></div>
@@ -343,20 +593,17 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 <div class="stat-row"><span>Record Points</span><strong>39,310</strong></div>
 <div class="stat-row"><span>Highest Win Streak</span><strong>31 — Lou</strong></div>
 </div>
-
 <div class="card">
 <h2>🌌 Fame</h2>
 <div class="stat-row"><span>Fame Level</span><strong>Meteoric Fame 1</strong></div>
 <div class="stat-row"><span>Credits in Fame</span><strong>99,966</strong></div>
 </div>
-
 <div class="card">
 <h2>👑 Club</h2>
 <div class="stat-row"><span>Club Name</span><strong>King Gustavs</strong></div>
 <div class="stat-row"><span>Position</span><strong>President</strong></div>
 <div class="stat-row"><span>Club Trophies</span><strong>~1.55M</strong></div>
 </div>
-
 </div>
 </section>
 
@@ -475,7 +722,7 @@ fill="url(#gold)" stroke="#fff0a0" stroke-width="3" stroke-linejoin="round"/>
 </div>
 
 <footer>
-Gustavs Brawl Stars Stats v3.8v • Personal fan-made statistics page<br>
+Gustavs Brawl Stars Stats v3.9v • Personal fan-made statistics page<br>
 Not affiliated with Supercell.
 </footer>
 
@@ -576,6 +823,7 @@ document.querySelectorAll("#navigation button").forEach(b=>b.classList.remove("a
 document.getElementById(id).classList.add("active");
 if(button)button.classList.add("active");
 if(id==="scores")renderScores();
+if(id==="awards")updateAwardNumbers();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 function openImage(src){document.getElementById("viewerImage").src=src;document.getElementById("imageViewer").classList.add("open")}
@@ -601,6 +849,37 @@ document.getElementById("checkerBreakdown").textContent="7 criteria • "+scores
 }
 document.querySelectorAll("#checker input").forEach(el=>el.addEventListener("input",calculateChecker));
 document.getElementById("cRank").addEventListener("change",calculateChecker);
+
+/* DYNAMIC AWARD NUMBERS */
+function updateAwardNumbers(){
+document.getElementById("prestigeAwardNumber").textContent=account.prestige;
+document.getElementById("prestigeAwardStatus").textContent="✓ "+account.prestige+" PRESTIGE";
+document.getElementById("p2AwardNumber").textContent=account.p2Brawlers;
+document.getElementById("p2AwardStatus").textContent="✓ "+account.p2Brawlers+" PRESTIGE 2";
+}
+
+/* ROTATABLE 3D AWARDS */
+document.querySelectorAll("[data-rotate]").forEach(stage=>{
+let dragging=false,startX=0,startY=0,rotationY=0,rotationX=0;
+const model=stage.querySelector(".award-model");
+stage.addEventListener("pointerdown",e=>{
+dragging=true;startX=e.clientX;startY=e.clientY;
+stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove",e=>{
+if(!dragging)return;
+const dx=e.clientX-startX,dy=e.clientY-startY;
+rotationY+=dx*0.9;rotationX-=dy*0.5;
+rotationX=Math.max(-65,Math.min(65,rotationX));
+model.style.animation="none";
+model.style.transform=`rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+startX=e.clientX;startY=e.clientY;
+});
+function stopDrag(){dragging=false}
+stage.addEventListener("pointerup",stopDrag);
+stage.addEventListener("pointercancel",stopDrag);
+stage.addEventListener("lostpointercapture",stopDrag);
+});
 
 /* DICE GAME */
 const prizes=[
@@ -689,7 +968,7 @@ showResult("🎲","Ready?","Collect all required items to win!","");
 updateGame();
 });
 
-resetCollection();renderScores();updateGame();calculateChecker();
+resetCollection();renderScores();updateGame();calculateChecker();updateAwardNumbers();
 </script>
 </body>
 </html>
